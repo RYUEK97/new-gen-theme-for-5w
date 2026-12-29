@@ -13,7 +13,7 @@
 
 - **웹 시뮬레이터**: <https://neev-c5g.github.io/new-gen-theme-for-5w/> 에서 설치 전에 화면과 설정을 직접 눌러 볼 수 있습니다.
 - **설치 파일**: [릴리스](https://github.com/neev-c5g/new-gen-theme-for-5w/releases/latest)에서 받습니다.
-- **후원하기**: <https://fairy.hada.io/@new-gen-theme-for-5w>
+- **커피사주기**: <https://fairy.hada.io/@new-gen-theme-for-5w>
 
 ## 1.3.28
 
