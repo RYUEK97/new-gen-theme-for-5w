@@ -1,1 +1,1 @@
-package android.graphics;public class Path{public void moveTo(float x,float y){}public void lineTo(float x,float y){}public void close(){}}
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package android.graphics;public class Path{public void moveTo(float x,float y){}public void lineTo(float x,float y){}public void close(){}}

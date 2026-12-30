@@ -1,4 +1,4 @@
-package dev.neev.ccnc_media;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package dev.neev.ccnc_media;
 /** The navigation process owns its existing notice; projection screens never show this overlay. */
 final class GlobalNoticePolicy {
  static boolean canShow(String pkg){return pkg!=null&&!pkg.isEmpty()&&!pkg.equals("com.mnsoft.navi")&&!pkg.equals("com.daudio.app.dipo")&&!pkg.startsWith("com.google.android.projection")&&!pkg.startsWith("com.google.android.apps.automotive");}

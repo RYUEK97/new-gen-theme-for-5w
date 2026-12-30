@@ -1,4 +1,4 @@
-/* home-map: asks the navigation's engine, from inside the navigation, to draw the map of the home screen (map session 6 on
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ /* home-map: asks the navigation's engine, from inside the navigation, to draw the map of the home screen (map session 6 on
  * the 5W) as a ccNC home card has it: wider and seen from straight above. Only functions the engine has and exports are
  * called (getMapEngine and MapEngine's own getters and setters, CMapService::valueSet as its setting handlers call it).
  * Nothing of the engine is changed and nothing is stored: the engine keeps neither a scale nor a pitch for session 6. */

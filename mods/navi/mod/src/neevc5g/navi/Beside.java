@@ -1,4 +1,4 @@
-package neevc5g.navi;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package neevc5g.navi;
 
 /** What stands beside the clock: a call, the phone being charged without a cable .. The engine tells its own signs of it in lines of its
  * log that Scene reads anyway, "indicator_StateChange BtStatus(3)(5)": the number of the sign and what it was told, which is 0 when it is

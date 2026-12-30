@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md)
 # The navigation's hooks.jar and its small native libraries, from the sources here.
 # JDK: a JDK 17; ANDROID: android.jar; D8: the SDK's d8; CC: the NDK's armv7a-linux-androideabi19-clang; OUT: where they go
 set -eu

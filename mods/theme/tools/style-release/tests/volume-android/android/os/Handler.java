@@ -1,2 +1,2 @@
-package android.os;public class Handler{public Runnable waiting;public long ms;public int posts;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package android.os;public class Handler{public Runnable waiting;public long ms;public int posts;
  public final boolean postDelayed(Runnable r,long delay){waiting=r;ms=delay;posts++;return true;}public final void removeCallbacks(Runnable r){if(waiting==r)waiting=null;}}

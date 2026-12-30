@@ -1,4 +1,4 @@
-package dev.neev.edge;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package dev.neev.edge;
 import java.util.Arrays;
 /** Maps rotating view positions to the stable order assigned by the stock panel. */
 final class EdgeHandlePageMapping {

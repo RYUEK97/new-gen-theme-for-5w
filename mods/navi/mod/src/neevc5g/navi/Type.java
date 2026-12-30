@@ -1,4 +1,4 @@
-package neevc5g.navi;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package neevc5g.navi;
 
 /** What was said is put into the search box by the keys of the engine's own keyboard, if the engine does not take it as a whole (Word):
  * the places of the keys our screen file gives them, in the engine's points (the page begins 90 below the top of what it draws).

@@ -1,2 +1,2 @@
-package android.content;public class Context{public static android.os.Bundle reply;public static int asked;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package android.content;public class Context{public static android.os.Bundle reply;public static int asked;
  public android.content.pm.PackageManager getPackageManager(){return new android.content.pm.PackageManager();}public ContentResolver getContentResolver(){return new ContentResolver();}}

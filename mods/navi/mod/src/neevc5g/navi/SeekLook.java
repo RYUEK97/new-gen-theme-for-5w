@@ -1,4 +1,4 @@
-package neevc5g.navi;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package neevc5g.navi;
 
 /** How the message over the bottom row looks (Seek), measured from films of the real ccNC. No Android here (tests/SeekTest.java). */
 final class SeekLook {

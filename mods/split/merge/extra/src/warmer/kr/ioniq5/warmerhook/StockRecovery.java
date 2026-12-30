@@ -1,4 +1,4 @@
-package kr.ioniq5.warmerhook;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.ioniq5.warmerhook;
 
 /** Research-only one-shot recovery coordinator. No UI or vehicle is wired to it.
  * Invocation success means only that the test/hook invocation returned; it

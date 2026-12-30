@@ -1,4 +1,4 @@
-/* seek: the engine's message over the bottom row while a way is searched, and what else it says there (its popup ScenePopupRoutePlan,
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ /* seek: the engine's message over the bottom row while a way is searched, and what else it says there (its popup ScenePopupRoutePlan,
  * screen 4c565461), for Seek.java, which draws it: its number and its words. Everything here runs on the engine's drawing thread
  * (Glass): the same thread on which the engine makes and drops its popups (NimoExSLRender: first ExSLApplication::onUpdate, then the drawing),
  * so what is on top here cannot go away meanwhile.

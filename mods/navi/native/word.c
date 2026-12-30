@@ -1,4 +1,4 @@
-/* word: what was said goes into the search box of the engine as a whole, is searched, and the keyboard stays while the car
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ /* word: what was said goes into the search box of the engine as a whole, is searched, and the keyboard stays while the car
  * listens. The engine's own way is used: an event is put into its queue (ExSLEventHandler::addEvent_external, which locks it, so
  * any thread may), and the engine takes it on its own thread. The three events are ones the engine's search page
  * (SceneSchPortal) knows and sends or takes itself:

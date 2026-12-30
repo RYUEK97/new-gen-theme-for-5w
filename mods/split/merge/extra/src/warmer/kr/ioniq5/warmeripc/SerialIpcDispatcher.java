@@ -1,4 +1,4 @@
-package kr.ioniq5.warmeripc;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.ioniq5.warmeripc;
 /** Single-flight command dispatcher. All vehicle I/O runs on the supplied
  * worker, never under a lock or on the caller. A successful submit is queue
  * acceptance, not MICOM/actuator acknowledgement. One session only.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md)
 """ccNC / Pleos style switch on the signed 1.0.5 vehicle release.
 
 Corner literals call UiStyle, AppSlotSheet, the media notice, the Bluetooth command bridge and the bar's destination

@@ -1,4 +1,4 @@
-package neevc5g.navi;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package neevc5g.navi;
 
 /** The theme's climate strips (76 wide) stand at the right edge, at the left edge or at both, above the bottom row only
  * (y < 630), and only while a map is in front. The engine has one value to be told "a strip" with; which things step aside for

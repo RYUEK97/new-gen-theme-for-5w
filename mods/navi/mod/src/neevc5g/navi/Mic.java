@@ -1,4 +1,4 @@
-package neevc5g.navi;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package neevc5g.navi;
 
 /** The microphone button of the search screen, and when it may be pressed for the NAV key (Voice). No Android in it. */
 final class Mic {

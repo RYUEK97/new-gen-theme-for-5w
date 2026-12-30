@@ -2,23 +2,7 @@
 
 Copyright © 2026 neev-c5g
 
-이 폴더의 코드는 GNU Affero General Public License 버전 3(AGPL-3.0)으로 공개합니다. 전문은 [LICENSE](LICENSE)에 있습니다.
-
-## 추가 조건 (AGPL-3.0 제7조 b항)
-
-이 코드나 이 코드를 고친 것을 배포할 때는 다음 원작자 표시를 소스와, 프로그램이 보여 주는 법적 고지(없으면 함께 주는 문서)에 유지해야 합니다.
-
-> New Generation Theme for 5W, Copyright © 2026 neev-c5g
-> https://github.com/neev-c5g/new-gen-theme-for-5w
-
-고친 경우에는 고쳤다는 사실과 날짜도 적어야 합니다(제5조 a항).
-
-## Additional term (AGPL-3.0 section 7(b))
-
-If you convey this code or a modified version of it, you must preserve the following author attribution in the source and in the Appropriate Legal Notices displayed by the work (or, if it displays none, in the accompanying documentation):
-
-> New Generation Theme for 5W, Copyright © 2026 neev-c5g
-> https://github.com/neev-c5g/new-gen-theme-for-5w
+AGPL-3.0과 **출처 표시 조건**([NOTICE.md](../NOTICE.md))으로 공개합니다. 가져다 쓰면 원작자 neev-c5g와 https://github.com/neev-c5g/new-gen-theme-for-5w 링크를 표시해야 합니다.
 
 ## 무엇의 소스인가
 

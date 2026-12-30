@@ -1,2 +1,2 @@
-package android.view;public interface WindowManager{void addView(View v,ViewGroup.LayoutParams p);void updateViewLayout(View v,ViewGroup.LayoutParams p);
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package android.view;public interface WindowManager{void addView(View v,ViewGroup.LayoutParams p);void updateViewLayout(View v,ViewGroup.LayoutParams p);
  class LayoutParams extends ViewGroup.LayoutParams{public static final int FLAG_NOT_TOUCHABLE=16;public int flags;}}

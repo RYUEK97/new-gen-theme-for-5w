@@ -1,4 +1,4 @@
-package kr.blackr.split.core;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.blackr.split.core;
 
 /**
  * Counts the starts of a stock app that did not live 30 s after we dressed it. The number lies outside the process (a

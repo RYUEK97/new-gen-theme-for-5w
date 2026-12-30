@@ -1,4 +1,4 @@
-package kr.blackr.split.hook;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.blackr.split.hook;
 
 /** Owns an OEM notice only after its replacement has actually become visible.
  * All methods and callbacks must be called on the same UI thread.

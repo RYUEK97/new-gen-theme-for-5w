@@ -1,1 +1,1 @@
-package android.graphics;public class Typeface{public static final int NORMAL=0,BOLD=1;public static Typeface create(String name,int style){return new Typeface();}}
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package android.graphics;public class Typeface{public static final int NORMAL=0,BOLD=1;public static Typeface create(String name,int style){return new Typeface();}}

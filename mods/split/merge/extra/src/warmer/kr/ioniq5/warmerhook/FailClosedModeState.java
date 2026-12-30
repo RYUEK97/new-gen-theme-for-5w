@@ -1,4 +1,4 @@
-package kr.ioniq5.warmerhook;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.ioniq5.warmerhook;
 
 /** Synchronous *candidate* guard. Unknown values, service replacement or any
  * exception deny the overlay. A true result does not prove a live CP session. */

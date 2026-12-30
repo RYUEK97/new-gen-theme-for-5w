@@ -1,4 +1,4 @@
-/* goal: what the engine knows of the way for the middle cell of the bottom row, for Goal.java, which draws it: the distance, the
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ /* goal: what the engine knows of the way for the middle cell of the bottom row, for Goal.java, which draws it: the distance, the
  * time of arrival, the time that is left and the battery at the goal of the part of the way the engine's own cell is about, and the
  * text beside the mark (the place, the goal, a road). Only the engine's own functions that fill its screen files are called, on the
  * engine's drawing thread (Glass), where the engine calls them itself; nothing of the engine is changed or written.

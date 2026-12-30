@@ -1,1 +1,1 @@
-package hmgapi.hook; public class ModContext { public boolean enabled(){return true;} public void log(String s){} }
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package hmgapi.hook; public class ModContext { public boolean enabled(){return true;} public void log(String s){} }

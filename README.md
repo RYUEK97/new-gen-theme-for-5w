@@ -122,14 +122,11 @@ HMG-API와 이 패키지는 함께 쓸 수 없습니다. **순서를 꼭 지켜 
 
 ## 라이선스
 
-Copyright © 2026 neev-c5g. All rights reserved.
+Copyright © 2026 neev-c5g
 
 | 부분 | 조건 |
 | --- | --- |
-| 배포된 패키지 | 개인 차량에 설치해 쓸 수 있습니다. |
-| 모드 코드 ([mods](mods)) | AGPL-3.0. 가져다 쓰면 **원작자 이름과 이 저장소 링크를 표시**하고, 고친 소스를 공개해야 합니다. ([추가 조건](mods/NOTICE.md)) |
-| 앱, 디자인, 그림, 내비 자료, 문서 | 허가 없이 수정, 재배포, 재사용, 상업적 이용을 할 수 없습니다. |
+| 이 저장소의 코드 | [AGPL-3.0](LICENSE). 가져다 쓰면 **원작자 neev-c5g와 이 저장소 링크를 표시**하고, 고친 소스를 공개해야 합니다. ([출처 표시 조건](NOTICE.md)) |
+| 앱, 디자인, 그림, 내비 자료 | [재사용 불가](LICENSE-ASSETS.md). 배포된 패키지를 개인 차량에 설치해 쓰는 것은 됩니다. |
 | 엔진 | [HMG-API](https://github.com/Open-HMG/HMG-API) 1.1.0을 고친 것. AGPL-3.0. 소스는 패키지 안의 `source` 폴더 |
 | Asta Sans 글꼴 | SIL Open Font License 1.1 |
-
-자세한 조건은 [LICENSE](LICENSE)에 있습니다. 2.0.0보다 앞선 버전에는 그 버전과 함께 배포된 조건이 적용됩니다.

@@ -1,4 +1,4 @@
-package kr.blackr.split.phone;
+/* SPDX-License-Identifier: AGPL-3.0-only | Copyright (c) 2026 neev-c5g | https://github.com/neev-c5g/new-gen-theme-for-5w (NOTICE.md) */ package kr.blackr.split.phone;
 
 import android.content.Context;
 import android.view.View;
