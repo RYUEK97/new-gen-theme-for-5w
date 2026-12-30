@@ -22,12 +22,6 @@
 바뀌었는지, 앱 서랍의 공개 메서드가 유지되는지 확인합니다. APK와 `settings.json`은
 1.0.5 그대로입니다. 스타일을 바꾸면 2초 안에 반영됩니다.
 
-```sh
-python3 tools/style-release/build.py --base ccnc-theme-for-5w-1.0.5.zip \
-  --key original-hmg-signing.key --output ccnc-theme-for-5w-1.0.7.zip
-python3 tools/usb-release/package_usb.py ccnc-theme-for-5w-1.0.7.zip ccnc-theme-for-5w-1.0.7-usb.zip
-```
-
 ## 1.0.7 추가: 테마 설정 앱 1.0.3
 
 - `ThemeSettings.apk`를 다시 빌드합니다(`ccnc-theme-for-5w/local/shortcuts.keystore`, 1.0.5와 같은 인증서).

@@ -16,13 +16,4 @@
 `settings.json`은 1.0.5 그대로입니다. 통합검색 버튼(19px)은 옆의 순정 버튼과 맞춘
 값이라 그대로 두었고, 원형 버튼과 아이콘 내부 도형은 모서리가 아니라서 제외했습니다.
 
-```sh
-python3 tools/corner-release/build.py \
-  --base /path/to/ccnc-theme-for-5w-1.0.5.zip \
-  --key /path/to/original-hmg-signing.key \
-  --output /path/to/ccnc-theme-for-5w-1.0.6.zip
-python3 tools/usb-release/package_usb.py \
-  /path/to/ccnc-theme-for-5w-1.0.6.zip /path/to/ccnc-theme-for-5w-1.0.6-usb.zip
-```
-
 PC 검증은 DEX 차이와 서명 확인까지입니다. 실차 표시는 따로 확인해야 합니다.
