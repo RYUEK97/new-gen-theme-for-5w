@@ -1,1 +1,0 @@
-package android.graphics.drawable; public class Drawable { public int getIntrinsicWidth(){return 0;} public int getIntrinsicHeight(){return 0;} public Drawable mutate(){return this;} public void setColorFilter(int color,android.graphics.PorterDuff.Mode mode){} }

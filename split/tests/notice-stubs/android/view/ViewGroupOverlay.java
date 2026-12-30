@@ -1,1 +1,0 @@
-package android.view; public class ViewGroupOverlay {public View current; private final ViewGroup host; ViewGroupOverlay(ViewGroup h){host=h;} public void add(View v){current=v;v.parent=host;} public void remove(View v){if(current==v){current=null;v.parent=null;}} }

@@ -1,0 +1,2 @@
+package android.os;public class Bundle{public final java.util.Map<String,Object> all=new java.util.HashMap<>();public String getString(String k){return (String)all.get(k);}
+ public String getString(String k,String d){return all.containsKey(k)?(String)all.get(k):d;}public boolean getBoolean(String k,boolean d){return all.containsKey(k)?(Boolean)all.get(k):d;}public int getInt(String k,int d){return all.containsKey(k)?(Integer)all.get(k):d;}}

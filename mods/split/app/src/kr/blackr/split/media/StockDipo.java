@@ -1,0 +1,32 @@
+package kr.blackr.split.media;
+
+import java.io.File;
+
+
+
+
+
+
+
+
+
+
+public final class StockDipo {
+    /** Firmware, md5. */
+    public static final String[][] KNOWN={{"260902","3b26cdcbf3c43f75623311f2bdfc3471"},{"261103","68149781ee02dda1bb1fd3ee5d9f999a"}};
+    /** Only the desktop tests change it. */
+    public static String danpung="/data/nemesis/apps/danpung";
+    private StockDipo(){}
+    /** The md5 itself; with Danpung on the car, for a file nobody knows, that of the stock file of this firmware. */
+    public static String of(String md5){
+        for(String[] k:KNOWN)if(k[1].equals(md5))return md5;
+        if(md5==null || !new File(danpung).isDirectory())return md5;
+        String product=product();
+        for(String[] k:KNOWN)if(product.endsWith("."+k[0]))return k[1];
+        return md5;
+    }
+    private static String product(){
+        try{return String.valueOf(Class.forName("android.os.SystemProperties").getMethod("get",String.class).invoke(null,"ro.build.product"));}
+        catch(Exception | LinkageError failure){return "";}
+    }
+}

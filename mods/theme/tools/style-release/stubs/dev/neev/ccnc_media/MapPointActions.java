@@ -1,0 +1,1 @@
+package dev.neev.ccnc_media; final class MapPointActions { static final class Row {} static void observe(NavScrollMonitor m,boolean moving){} static void observe(NavScrollMonitor m,boolean moving,boolean route){} static Row current(){return null;} static boolean isPointPreparing(){return false;} }

@@ -5,7 +5,7 @@
 - 호스트: 분할화면 앱 `kr.blackr.customsplit` (1.0.10부터 아래 내용 전부 적용)
 - 공용 설정(분할화면 설정 화면): 스타일 `ui-style` = ccnc | pleos, 화면 모드 `ui-mode` = auto | black | white. 다른 모드와 테마는 `voice_skin` 호출로 읽는다.
 - 대상: 국내 아이오닉 5 Gen5W, Android 4.4 (API 19), 화면 1920×720, density 160 (px = dp)
-- SDK 소스: `sdk/src/kr/blackr/split/sdk/` (`WidgetProtocol`, `WidgetPalette`, `WidgetStyle`)
+- SDK 소스: `mods/split/sdk/src/kr/blackr/split/sdk/` (`WidgetProtocol`, `WidgetPalette`, `WidgetStyle`)
 - 예제: `examples/clock/` (시계 예제)
 
 ## 1. 앱을 위젯으로 등록하기 (매니페스트만)

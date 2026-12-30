@@ -1,0 +1,11 @@
+{
+ "id": "navi-ccnc",
+ "name": "순정 내비 ccNC 스타일",
+ "version": "@VERSION@",
+ "description": "순정 내비 하단바의 음악 칸",
+ "hooks": {
+  "jar": "hooks.jar",
+  "entry": "neevc5g.navi.Entry",
+  "packages": ["com.mnsoft.navi"]
+ }
+}

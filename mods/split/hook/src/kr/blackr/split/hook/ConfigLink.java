@@ -1,0 +1,44 @@
+package kr.blackr.split.hook;
+
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+
+
+
+
+
+
+
+
+
+final class ConfigLink {
+    static final Uri CONFIG=Uri.parse("content://kr.blackr.customsplit.config");
+    private final Context context;
+    private ContentProviderClient client;
+    ConfigLink(Context context){this.context=context;}
+    /**
+     * Like ContentResolver.call: may throw, null when the provider died during the call; the next call opens it again. One that
+     * died while nobody asked is noticed only now: it is opened again at once, as ContentResolver.call would have done.
+     */
+    Bundle call(String method,Bundle extras){
+        boolean kept=client!=null;
+        for(;;){
+            if(!ConfigGate.up(context)){close();return null;}   // its program is gone: not waited for inside Android (ProviderUp)
+            try{
+                if(client==null){
+                    client=context.getContentResolver().acquireUnstableContentProviderClient(CONFIG);
+                    if(client==null)throw new IllegalArgumentException("Unknown URI "+CONFIG);
+                }
+                try{return client.call(method,null,extras);}
+                catch(RemoteException gone){close();if(!kept)return null;kept=false;}
+            }finally{ConfigGate.done();}
+        }
+    }
+    void close(){
+        ContentProviderClient open=client;client=null;
+        if(open!=null)try{open.release();}catch(RuntimeException ignored){}
+    }
+}
