@@ -3,8 +3,22 @@
 현대 · 기아 국내형 Gen5W 내비게이션을 ccNC 모양으로 바꾸는 테마입니다. **패키지 하나만 설치하면 테마와 순정 내비 화면이 함께 바뀝니다.** 일부 화면은 Pleos 스타일도 고를 수 있습니다.
 
 - **설치 파일**: [릴리스](https://github.com/neev-c5g/new-gen-theme-for-5w/releases/latest)
-- **웹 시뮬레이터**: <https://neev-c5g.github.io/new-gen-theme-for-5w/> (1.3.28 화면)
-- **커피사주기**: <https://fairy.hada.io/@new-gen-theme-for-5w>
+- **화면 보기**: <https://neev-c5g.github.io/new-gen-theme-for-5w/> (추후 직접 눌러 볼 수 있는 시뮬레이션으로 바꿀 예정입니다)
+
+<a href="https://fairy.hada.io/@new-gen-theme-for-5w"><img src="screenshots/coffee.svg" width="172" height="44" alt="커피 사주기"></a>
+
+![ccNC 홈](screenshots/2.0.0/01-home.jpg)
+
+## 화면
+
+| | |
+| --- | --- |
+| ![길안내](screenshots/2.0.0/03-guidance.jpg)<br>길안내와 갈림길 그림 | ![회전 안내](screenshots/2.0.0/04-tbt.jpg)<br>회전 안내 펼치기 |
+| ![낮 지도](screenshots/2.0.0/05-day.jpg)<br>낮 지도와 공조바 | ![분할 위젯](screenshots/2.0.0/06-widget.jpg)<br>분할 위젯 |
+| ![홈 타일](screenshots/2.0.0/02-tiles.jpg)<br>홈 타일 | ![미디어 홈](screenshots/2.0.0/09-media.jpg)<br>미디어 홈 |
+| ![공조](screenshots/2.0.0/08-climate.jpg)<br>공조 | ![열선 통풍](screenshots/2.0.0/07-seat.jpg)<br>열선 · 통풍 팝업 |
+| ![퀵 컨트롤](screenshots/2.0.0/10-quick.jpg)<br>퀵 컨트롤 | ![목적지 검색](screenshots/2.0.0/11-search.jpg)<br>목적지 검색 |
+| ![테마 설정](screenshots/2.0.0/12-settings.jpg)<br>테마 설정 | ![N 화면](screenshots/2.0.0/13-n.jpg)<br>N 화면 |
 
 ## 2.0.0에서 바뀐 것
 

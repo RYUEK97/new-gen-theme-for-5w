@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="44" viewBox="0 0 172 44" role="img" aria-label="커피 사주기">
+<title>커피 사주기</title>
+<defs><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="172" y2="22">
+<stop offset="0" stop-color="#ff5d5d"/><stop offset=".17" stop-color="#ffb13d"/><stop offset=".33" stop-color="#ffe94d"/><stop offset=".5" stop-color="#59e07a"/><stop offset=".67" stop-color="#3fc8ff"/><stop offset=".83" stop-color="#7a7cff"/><stop offset="1" stop-color="#e267ff"/>
+<animateTransform attributeName="gradientTransform" type="rotate" from="0 86 22" to="360 86 22" dur="3.5s" repeatCount="indefinite"/>
+</linearGradient></defs>
+<rect x="1.5" y="1.5" width="169" height="41" rx="11" fill="#233039" stroke="url(#r)" stroke-width="3"/>
+<g transform="translate(24 10)" fill="none" stroke="#fff3dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.6"/><path d="M8 3.5c-1 1.2 1 2 0 3.3M12.5 3.5c-1 1.2 1 2 0 3.3"/></g>
+<text x="56" y="28" fill="#fff3dc" font-family="system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="17" font-weight="600">커피 사주기</text>
+</svg>
