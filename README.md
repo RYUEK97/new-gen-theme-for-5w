@@ -96,7 +96,7 @@ USB 하나로는 한 번에 한 패키지만 설치됩니다. 단풍과 테마�
 | 패키지 | 필요한 경우 | 받는 곳 |
 | --- | --- | --- |
 | 단풍 | 무선 카플레이 · 안드로이드 오토를 쓸 때 | [단풍 릴리스](https://github.com/WSLE816/Danpung/releases/latest) |
-| USB Wi-Fi 동글 드라이버 | 헤드유닛에 Wi-Fi가 없어 외장 USB 동글을 쓸 때 | **준비 중** (완성되면 이 자리에 올립니다) |
+| USB Wi-Fi 동글 드라이버 | 헤드유닛에 Wi-Fi가 없어 외장 USB 동글을 쓸 때 | [받기](https://github.com/neev-c5g/usb-wifi-dongle-for-5w/releases/latest) · [저장소](https://github.com/neev-c5g/usb-wifi-dongle-for-5w). RTL8812, RTL8831, RTL8851 포함, RTL8812(BU)에서만 작동 확인 |
 
 1. 단풍을 설치하고 재부팅합니다.
 2. 테마를 설치하고 재부팅합니다.
