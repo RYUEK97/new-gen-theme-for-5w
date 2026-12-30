@@ -148,6 +148,10 @@ HMG-API와 이 패키지는 함께 쓸 수 없습니다. **순서를 꼭 지켜 
 
 다른 앱에서 분할화면 위젯을 띄우는 방법은 [위젯 SDK 안내](split/docs/addon-sdk.md)를 참고하세요.
 
+## 고쳐서 기여하기
+
+작동하지 않는 부분을 고쳤다면 포크해서 Pull Request로 보내 주세요. 재사용할 수 없는 부분도 이 저장소에 기여하기 위해 포크하고 고치는 것은 됩니다. 증상만 [이슈](https://github.com/neev-c5g/new-gen-theme-for-5w/issues)에 남겨 주셔도 됩니다. ([기여 방법](CONTRIBUTING.md))
+
 ## 라이선스
 
 Copyright © 2026 neev-c5g
