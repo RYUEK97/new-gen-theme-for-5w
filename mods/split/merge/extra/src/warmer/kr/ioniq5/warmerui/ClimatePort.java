@@ -10,12 +10,12 @@ import java.lang.reflect.Modifier;
 public final class ClimatePort implements ClimatePage.Car {
     /** setFrontClimateControl as NewClimateControl calls it. */
     public static final int FAN=4,OUTLET=6,AIR=7,AUTO=8,AC=9,SYNC=22,DRIVER_ONLY=24,HEAT=48,PASSENGER_TEMPERATURE=49,DRIVER_TEMPERATURE=50,OFF=51;
-    private final Object manager;
+    private final Object manager;private final boolean onlyShows;
     private final Method[] flags,numbers,temperatures,front;
     private final Method descending,step,unit,celsius,set,driver,passenger,wheel;
     public ClimatePort(Object manager,StockNames names)throws Exception{
         if(manager==null)throw new IllegalArgumentException("no manager");
-        this.manager=manager;Class<?> c=manager.getClass();
+        this.manager=manager;onlyShows=names.onlyShows;Class<?> c=manager.getClass();
         String[] page=names.page(),seats=names.front(),setters=names.set();
         if(page.length!=23||seats.length!=7||setters.length!=3)throw new IllegalArgumentException("names");
         flags=getters(c,page,0,10,Boolean.TYPE);numbers=getters(c,page,10,8,Integer.TYPE);temperatures=getters(c,page,18,5,Float.TYPE);
@@ -42,8 +42,9 @@ public final class ClimatePort implements ClimatePage.Car {
         ClimateValues v=new ClimateValues();
         // Five and six more directions belong to other cars; their stock page has a chooser for them.
         int outlets=number(5);
-        v.stay=flag(7)||flag(8)||!flag(9)||outlets==1||outlets==2;
+        v.stay=flag(7)||flag(8)||!onlyShows&&!flag(9)||outlets==1||outlets==2;
         if(v.stay)return v;
+        v.zoneAndHeat=!onlyShows;
         v.power=flag(0);v.smart=flag(1);v.driverOnly=flag(2);v.ac=flag(3);v.heat=flag(4);v.sync=flag(5);v.airThere=flag(6);
         v.fan=number(0);v.outlet=number(1);v.air=number(2);
         if(v.airThere){v.airSign=number(3);v.airColour=number(4);}

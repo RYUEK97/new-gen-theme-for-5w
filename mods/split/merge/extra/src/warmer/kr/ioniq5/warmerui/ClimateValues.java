@@ -10,6 +10,8 @@ import kr.blackr.split.core.SeatCycle;
 public final class ClimateValues {
     /** The stock page stays: the wheel is on the right, the workshop's display is on, the car has no such page. */
     public boolean stay;
+    /** DRIVER ONLY and HEAT are there. */
+    public boolean zoneAndHeat=true;
     public boolean power,smart,driverOnly,ac,heat,sync,airThere,celsius=true,levelsUp,wheelThere,wheelOn;
     /** As the car numbers them. autoStep: 2 is the strongest, 4 the weakest; air: 1 off, 2 on; airSign and airColour: see ClimateGlyphs.airSigned. */
     public int fan,outlet,autoStep,air,airSign,airColour,outsideRaw=255;

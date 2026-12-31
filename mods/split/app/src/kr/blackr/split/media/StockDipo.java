@@ -23,11 +23,14 @@ public final class StockDipo {
         String product=product();
         // Kia K7, 2026-12-31: the K7 (YGPE) has its own file with the same names, and LivePatch packages (carplay-aa, Korea TBT)
         // change that file again: known by the car and its firmware, not by the hash.
-        boolean k7=product.startsWith("YGPE.") && product.endsWith(".260902");
+        boolean k7=k7(product);
         if(!k7 && (md5==null || !new File(danpung).isDirectory()))return md5;
         for(String[] k:KNOWN)if(product.endsWith("."+k[0]))return k[1];
         return md5;
     }
+    /** Kia K7 (YGPE), firmware 260902. */
+    public static boolean k7(){return k7(product());}
+    private static boolean k7(String product){return product.startsWith("YGPE.") && product.endsWith(".260902");}
     private static String product(){
         try{return String.valueOf(Class.forName("android.os.SystemProperties").getMethod("get",String.class).invoke(null,"ro.build.product"));}
         catch(Exception | LinkageError failure){return "";}

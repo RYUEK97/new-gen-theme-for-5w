@@ -19,13 +19,16 @@ public final class StockNames {
     private final String[] set,pages;public final int pageBg;
     /** The program lacks the permission for windows over the others. */
     public final boolean plainWindow;
+    /** The car says it has no climate page to be touched (supportFrontClimateControl) and opens one that only shows. Its climate unit
+     *  obeys the same commands all the same. It has neither DRIVER ONLY nor HEAT. */
+    public final boolean onlyShows;
     private static final String SET="bJ bK bL",PAGE="NewClimateControl";
     private StockNames(String firmware,String apk,String odex,String self,String open,String descending,String front,String rear,String page,
             int mainBg,int popupBg,int wheelButton,int frontLabel,int bottomButton,String set,String pages,int pageBg){
         this.firmware=firmware;this.apk=apk;this.odex=odex;this.self=self;this.open=open;this.descending=descending;
         this.front=front.split(" ");this.rear=rear.split(" ");this.page=page.split(" ");
         this.mainBg=mainBg;this.popupBg=popupBg;this.wheelButton=wheelButton;this.frontLabel=frontLabel;this.bottomButton=bottomButton;
-        this.set=set.split(" ");this.pages=pages.split(" ");this.pageBg=pageBg;plainWindow=popupBg==0;
+        this.set=set.split(" ");this.pages=pages.split(" ");this.pageBg=pageBg;plainWindow=popupBg==0;onlyShows=popupBg==0;
     }
     public String[] front(){return front.clone();}
     public String[] rear(){return rear.clone();}

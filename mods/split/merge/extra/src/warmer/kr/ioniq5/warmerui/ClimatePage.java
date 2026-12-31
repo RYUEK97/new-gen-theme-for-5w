@@ -121,8 +121,8 @@ public final class ClimatePage {
         if(chooser){for(int i=0;i<OUTLETS.length;i++)s.add(new Spot(CELL+i,CELL_X+i*CELL_W,CELL_Y,CELL_X+(i+1)*CELL_W,CELL_Y+CELL_H));s.add(new Spot(OUTSIDE,0,0,1920,720));return s;}
         if(v==null)return s;
         s.add(new Spot(BACK,0,628,165,720));
-        s.add(new Spot(AUTO,165,628,430,720));s.add(new Spot(OFF,430,628,700,720));s.add(new Spot(DRIVER_ONLY,700,628,1060,720));
-        s.add(new Spot(DIRECTION,1100,628,1344,720));s.add(new Spot(AC,1344,628,1508,720));s.add(new Spot(HEAT,1508,628,1681,720));s.add(new Spot(SYNC,1681,628,1920,720));
+        s.add(new Spot(AUTO,165,628,430,720));s.add(new Spot(OFF,430,628,700,720));if(v.zoneAndHeat)s.add(new Spot(DRIVER_ONLY,700,628,1060,720));
+        s.add(new Spot(DIRECTION,1100,628,1344,720));s.add(new Spot(AC,1344,628,1508,720));if(v.zoneAndHeat)s.add(new Spot(HEAT,1508,628,1681,720));s.add(new Spot(SYNC,1681,628,1920,720));
         if(v.wheelThere)s.add(new Spot(WHEEL,192,244,312,329));
         for(int side=0;side<2;side++){
             float x=side==0?192:1607;
@@ -279,11 +279,11 @@ public final class ClimatePage {
         ClimateGlyphs.plate(c,paint,20,638,122,74,corner,held(BACK)?ClimateGlyphs.PLATE_PRESSED:ClimateGlyphs.PLATE);wayBack.draw(c,paint,ink(ClimateGlyphs.INK,BACK));
         word(c,AUTO,"AUTO",282,32,3,v.autoLevel(),ClimateGlyphs.COOL);
         word(c,OFF,"OFF",554,30,0,0,0);
-        word(c,DRIVER_ONLY,"DRIVER ONLY",882,32,1,v.driverOnly?1:0,ClimateGlyphs.COOL);
+        if(v.zoneAndHeat)word(c,DRIVER_ONLY,"DRIVER ONLY",882,32,1,v.driverOnly?1:0,ClimateGlyphs.COOL);
         if(outlet==null||outletShown!=v.outlet){outletShown=v.outlet;outlet=ClimateGlyphs.vent(v.outlet,1154,628,1);}
         outlet.draw(c,paint,ink(ClimateGlyphs.INK,DIRECTION));
         word(c,AC,"A/C",1421,32,1,v.ac?1:0,ClimateGlyphs.COOL);
-        word(c,HEAT,"HEAT",1594,32,1,v.heat?1:0,ClimateGlyphs.HEAT);
+        if(v.zoneAndHeat)word(c,HEAT,"HEAT",1594,32,1,v.heat?1:0,ClimateGlyphs.HEAT);
         word(c,SYNC,"SYNC",1768,32,1,v.sync?1:0,ClimateGlyphs.SYNC);
     }
     /** The button of the air cleaning: drawn by itself, because its arrows turn once a second while the car cleans. */

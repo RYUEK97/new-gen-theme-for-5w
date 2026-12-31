@@ -12,7 +12,8 @@ final class CachePrewarm {
  private boolean running;private long generation;
  private final Runnable poll=new Runnable(){public void run(){tick();}};
  CachePrewarm(Class<?> t,CallbackRegistry r,AsyncCacheProbe p,Scheduler s,Warm w){type=t;registry=r;probe=p;scheduler=s;warm=w;}
- synchronized void start(){stop();running=true;generation++;schedule(0);}
+ /** Not for a car whose program never opens the popup this is for (Kia K7): there the cache never agrees and it would ask four times a second for ever. */
+ synchronized void start(){stop();if(StockNames.now().onlyShows)return;running=true;generation++;schedule(0);}
  synchronized void stop(){running=false;generation++;try{scheduler.remove(poll);}catch(Throwable ignored){}}
  private synchronized void schedule(long delay){try{if(running&&!scheduler.postDelayed(poll,delay))running=false;}catch(Throwable e){running=false;}}
  private void tick(){

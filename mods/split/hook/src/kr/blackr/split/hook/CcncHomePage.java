@@ -714,7 +714,8 @@ final class CcncHomePage extends View implements CcncHomeMedia.Seen {
             case SOURCES:media.sources();break;
             case MAP_CARD:map.performClick();break;
             case MEDIA_CARD:media.open();break;
-            case PHONE_CARD:activity.startActivity(new Intent(Intent.ACTION_MAIN).setClassName("com.hkmc.bluetooth","com.android.contacts.DialtactsActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));break;
+            case PHONE_CARD:kr.blackr.split.media.CarPlayControlBridge.phone(activity,new Runnable(){@Override public void run(){
+                activity.startActivity(new Intent(Intent.ACTION_MAIN).setClassName("com.hkmc.bluetooth","com.android.contacts.DialtactsActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}});break;
             // "기기 연결 설정", started as the stock's own settings start it (Settings_W). Phone Projection's own page only says "not while connected" now.
             case GEAR:activity.startActivity(new Intent("android.settings.HKMC_BLUETOOTH_SETTINGS").setClassName("com.android.btsettings","com.android.settings2.bluetooth.BluetoothSettings")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("from_phone",true));break;
