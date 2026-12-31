@@ -28,7 +28,7 @@ final class ArrivalInfoReader {
   try{long base=base();if(base==0)return null;RandomAccessFile f=new RandomAccessFile("/proc/self/mem","r");try{
    long map=base+0x45e68d0L,svc=service(f,word(f,map+8),0);if(svc==0)return null;long ctrl=word(f,svc+112);if(ctrl==0)return null;long data=word(f,ctrl+20);if(data==0)return null;
    long vector=data+8+3184*2+3168,start=word(f,vector),end=word(f,vector+4),size=end-start;if(start==0||size<=0||size>3144L*16||size%3144!=0)return null;
-   int destinationCount=0;long soc=-1;for(long p=start;p<end;p+=3144){if((word(f,p)&0xffffL)==0){destinationCount++;soc=word(f,p+512);}}if(destinationCount!=1||soc>100)return null;
+   int destinationCount=0;long soc=-1;for(long p=start;p<end;p+=3144){if((word(f,p)&0xffffL)==0){destinationCount++;soc=word(f,p+512);}}if(destinationCount!=1)return null;if(soc>100)soc=-1;   /* Kia K7, 2026-12-31: a car with petrol has no battery at the goal; the time is shown all the same */
    if(!includeMinutes){
     if(word(f,vector)!=start||word(f,vector+4)!=end)return null;
     return new int[]{(int)soc};
