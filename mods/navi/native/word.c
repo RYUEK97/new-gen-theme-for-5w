@@ -21,6 +21,7 @@
 #define PUT 19
 #define SHOW 308
 #define ENTER 1076
+#define ENTER_K7 1075                                             /* Kia K7, 2026-12-31: the same event in the K7's engine (V039) */
 typedef char *text;                                              /* std::string: a pointer to its letters */
 typedef uint16_t *wide;                                          /* std::u16string */
 static void *(*queue)(void);                                     /* ExSLEventHandler::getInstance() */
@@ -34,7 +35,7 @@ static void (*make)(wide *, const uint16_t *, const void *);     /* std::u16stri
 static void (*drop)(wide *);
 static void *(*assign)(wide *, const uint16_t *, unsigned);
 static void (*narrow)(text *, const wide *);                     /* std::string utf16StringToUtf8String(const std::u16string &) */
-static int ready; static text ours, none;
+static int ready, enter; static text ours, none;
 
 /* A name of the engine's, from the table it has in memory: this Android's dlsym says nothing of "weak" names, which half of these are. */
 static const char *base, *strings; static const Elf32_Sym *syms; static const Elf32_Word *hash;
@@ -79,7 +80,7 @@ static int find(void) {
  pushed = name("_ZN14SceneSchPortal14OnKeypadPushedEN4nimo8eSubType1TEj");
  told = name("_ZN14SceneSchPortal19dispatchNotifyEventEPK15ExSLNotifyEvent");
  ready = queue && add && room && notify && method && note && note_method && make && drop && assign && narrow && pushed && told
-  && half(pushed, 0x432, 0xf240, 0x4134)                         /* movw r1, #1076 */
+  && (enter = half(pushed, 0x432, 0xf240, 0x4134) ? ENTER : half(pushed, 0x432, 0xf240, 0x4133) ? ENTER_K7 : 0)   /* movw r1, #1076; #1075 */
   && half(told, 0x44, 0x2b13, 0)                                 /* cmp r3, #19 */
   && half(told, 0x76, 0xf5b3, 0x7f9a) ? 1 : -1;                  /* cmp.w r3, #308 */
  if (ready > 0) { ours = letters(us); none = letters(no); if (!ours || !none || strcmp(ours, "NaviCcnc") || *none) ready = -1; }
@@ -102,6 +103,6 @@ JNIEXPORT jboolean JNICALL Java_neevc5g_navi_Word_put(JNIEnv *e, jclass c, jstri
 JNIEXPORT jboolean JNICALL Java_neevc5g_navi_Word_keyboard(JNIEnv *e, jclass c) { return find() && say(SHOW, NULL, 0); }
 JNIEXPORT jboolean JNICALL Java_neevc5g_navi_Word_enter(JNIEnv *e, jclass c, jstring s) {
  uint16_t w[65]; void *q, *m; text t; if (!word(e, s, w) || !find() || !(q = queue()) || !(t = letters(w)) || !(m = room(256))) return 0;
- method(m, ENTER, &none, &t, -1, -1);
+ method(m, enter, &none, &t, -1, -1);
  note_method(0x2000, &ours, 2, m, 1, 0); add(q, SCREEN, m, &ours); return 1;
 }

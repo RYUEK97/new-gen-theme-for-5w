@@ -30,6 +30,11 @@ static void (*part_new)(void *), (*part_end)(void *);
 static void (*convert)(wide *, void *, const unsigned *, int, int, wide *, int, int);
 static void (*make)(wide *, const uint16_t *, const void *), (*copy)(wide *, const wide *), (*drop)(wide *);
 static char *info; static int ready;
+/* Kia K7, 2026-12-31: the K7's engine (V039, 260902, SHA-256 9ac94499...) has the same code at other places: LEFT, where the three reads of the time
+ * left stand; STATE, where the address of the NavigationInfo is taken; FAR, where its distance is kept. Row 0 is the author's. */
+static const struct { int left[3], state[3], add, far; unsigned first; } places[] = {
+ {{0x92, 0xa2, 0xb4}, {0x26, 0x2a, 0x2e}, 0x2a, 0x64, 0x4b0f4668}, {{0x94, 0xa4, 0xb6}, {0x2a, 0x2e, 0x32}, 0x2e, 0x68, 0x4b0f4628}};
+static int here;
 static union { char b[40960]; double d; } self;
 
 /* A name of the engine's, from the table it has in memory: this Android's dlsym says nothing of "weak" names, which half of these are. */
@@ -75,11 +80,15 @@ static int find(void) {
  copy = name("_ZNSbIDsSt11char_traitsIDsESaIDsEEC1ERKS2_");
  drop = name("_ZNSbIDsSt11char_traitsIDsESaIDsEED1Ev");
  ready = beside && distance && state && anew && left && chosen && sessions && part && part_new && part_end && convert && make && copy && drop
-  && code(left, 0x92) == 0xf8d43c30 && code(left, 0xa2) == 0xf5036142 && code(left, 0xb4) == 0xf8d42c34     /* it reads r4 + 3120, 3104, 3124 */
-  && code(state, 0x26) == 0x4b0f4668 && code(state, 0x2a) == 0x447b681b && code(state, 0x2e) == 0xf8b36070 ? 1 : -1;   /* ldr r3, [pc, #60]; add r3, pc; ldr r3, [r3]; ldrh r6, [r3, #112] */
+  ? 1 : -1;
  if (ready > 0) {
-  const char *c = (const char *) ((uintptr_t) state & ~1u); int32_t far; memcpy(&far, c + 0x64, 4);
-  info = *(char **) (c + 0x2a + 4 + far);                        /* the engine's NavigationInfo; its RouteInfo is 16 in */
+  for (here = 0; here < 2; here++) if (code(left, places[here].left[0]) == 0xf8d43c30 && code(left, places[here].left[1]) == 0xf5036142 && code(left, places[here].left[2]) == 0xf8d42c34     /* it reads r4 + 3120, 3104, 3124 */
+   && code(state, places[here].state[0]) == places[here].first && code(state, places[here].state[1]) == 0x447b681b && code(state, places[here].state[2]) == 0xf8b36070) break;   /* ldr r3, [pc, #60]; add r3, pc; ldr r3, [r3]; ldrh r6, [r3, #112] */
+  if (here == 2) ready = -1;
+ }
+ if (ready > 0) {
+  const char *c = (const char *) ((uintptr_t) state & ~1u); int32_t far; memcpy(&far, c + places[here].far, 4);
+  info = *(char **) (c + places[here].add + 4 + far);                        /* the engine's NavigationInfo; its RouteInfo is 16 in */
   *(int *) (self.b + 4) = SCREEN; make((wide *) (self.b + NAME), no, &dummy);
   if (!info) ready = -1;
  }
