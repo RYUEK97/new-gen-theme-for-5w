@@ -150,13 +150,13 @@ final class Right extends BroadcastReceiver implements Runnable {
   } catch (Exception e) { Log.w(Entry.TAG, "layout not changed", e); }
  }
  private void osd(boolean on, String name) {
-  try { code.loadClass("com.mnsoft.navi.util.b").getDeclaredMethod("a", int.class, int.class, int.class, int.class, String.class).invoke(null, OSD, 0, on ? 1 : 0, 0, name); Log.i(Entry.TAG, "strip to the engine " + on); }
+  try { Names.tell(code).invoke(null, OSD, 0, on ? 1 : 0, 0, name); Log.i(Entry.TAG, "strip to the engine " + on); }
   catch (Exception e) { Log.w(Entry.TAG, "strip not told", e); }
  }
  /** Android's notices no longer move the engine's boxes. What else its listener did stays: a turn's notice that a finger closed. */
  private void quiet() {
   try {
-   final Class<?> ab = code.loadClass("com.mnsoft.navi.ab"); Field mine = ab.getDeclaredField("lW"); mine.setAccessible(true);
+   final Class<?> ab = code.loadClass("com.mnsoft.navi.ab"); Field mine = Names.notices(ab);
    Method get = ab.getDeclaredMethod("ht"); get.setAccessible(true); Object manager = get.invoke(null), old = mine.get(null);
    if (old != null && Proxy.isProxyClass(old.getClass())) return;
    Class<?> kind = mine.getType();
@@ -174,7 +174,7 @@ final class Right extends BroadcastReceiver implements Runnable {
   } catch (Exception e) { Log.w(Entry.TAG, "listener for notices stays", e); }
  }
  private void closedByHand() {
-  try { code.loadClass("com.mnsoft.navi.util.k").getDeclaredMethod("a", int.class, double.class, double.class, String.class).invoke(null, 5013, 0d, 0d, null); }
+  try { Names.post(code).invoke(null, 5013, 0d, 0d, null); }
   catch (Exception e) { Log.w(Entry.TAG, "notice closed", e); }
  }
 }

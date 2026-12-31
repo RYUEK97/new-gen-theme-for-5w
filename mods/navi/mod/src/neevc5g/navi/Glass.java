@@ -5,7 +5,6 @@ import android.opengl.GLES20;
 import android.os.SystemClock;
 import android.util.Log;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import javax.microedition.khronos.egl.EGL10;
@@ -35,8 +34,8 @@ final class Glass implements EGL10 {
  /** Into the place of the EGL that the navigation's drawing thread holds; null: not there yet, or this navigation is another. */
  static Glass open(Activity a, Seen seen) {
   try {
-   ClassLoader c = a.getClassLoader(); Method m = c.loadClass("com.mnsoft.navi.al").getDeclaredMethod("jj"); m.setAccessible(true); Object thread = m.invoke(null); if (thread == null) return null;
-   Field f = thread.getClass().getDeclaredField("dr"); f.setAccessible(true); Object own = f.get(thread); if (own == null) return null;
+   ClassLoader c = a.getClassLoader(); Object thread = Names.drawing(c); if (thread == null) return null;
+   Field f = Names.egl(thread); Object own = f.get(thread); if (own == null) return null;
    Field e = own.getClass().getDeclaredField("mEgl"), s = own.getClass().getDeclaredField("mEglSurface"); e.setAccessible(true); s.setAccessible(true);
    Object old = e.get(own); if (!(old instanceof EGL10)) return null;
    Glass g = new Glass((EGL10) old, own, s, seen); e.set(own, g); return g;

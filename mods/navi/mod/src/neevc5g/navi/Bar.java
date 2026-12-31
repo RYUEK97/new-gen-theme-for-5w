@@ -23,7 +23,7 @@ final class Bar implements Handler.Callback, View.OnSystemUiVisibilityChangeList
  Bar(Activity a, Handler ui, Map<String, Integer> names, Low low) {
   owner = a; this.ui = ui; this.names = names; this.low = low;
   try {
-   target = (Handler) a.getClassLoader().loadClass("com.mnsoft.navi.NaviApp").getDeclaredMethod("ch").invoke(null);
+   target = (Handler) Names.handler(a.getClassLoader(), Handler.class);
    if (target == null || names.isEmpty()) { target = null; return; }
    reader = Handler.class.getDeclaredField("mCallback"); reader.setAccessible(true);
    if (reader.get(target) != null) { target = null; Log.w(Entry.TAG, "the handler has a reader already: the bar stays the stock's"); return; }
