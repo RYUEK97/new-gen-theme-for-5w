@@ -136,9 +136,15 @@ public final class ClimateOsd {
         Band next=null;
         try{
             next=new Band(context);
-            WindowManager wm=(WindowManager)context.getSystemService(Context.WINDOW_SERVICE);wm.addView(next,next.window());
+            WindowManager wm=(WindowManager)context.getSystemService(Context.WINDOW_SERVICE);add(wm,next);
             band=next;stay();return true;
         }catch(Throwable unavailable){if(next!=null)next.remove();return false;}
+    }
+    /** The K7's climate program may not lay a window over the others (no SYSTEM_ALERT_WINDOW): there it is the kind that Android 4.4 allows everybody. */
+    private static void add(WindowManager wm,Band band){
+        WindowManager.LayoutParams p=band.window();
+        if(StockNames.now().plainWindow)p.type=WindowManager.LayoutParams.TYPE_TOAST;
+        wm.addView(band,p);
     }
     /** At once and without a movement; also when it is not there. */
     public void hide(){

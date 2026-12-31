@@ -16,14 +16,14 @@ public final class ClimatePort implements ClimatePage.Car {
     public ClimatePort(Object manager,StockNames names)throws Exception{
         if(manager==null)throw new IllegalArgumentException("no manager");
         this.manager=manager;Class<?> c=manager.getClass();
-        String[] page=names.page(),seats=names.front();
-        if(page.length!=23||seats.length!=7)throw new IllegalArgumentException("names");
+        String[] page=names.page(),seats=names.front(),setters=names.set();
+        if(page.length!=23||seats.length!=7||setters.length!=3)throw new IllegalArgumentException("names");
         flags=getters(c,page,0,10,Boolean.TYPE);numbers=getters(c,page,10,8,Integer.TYPE);temperatures=getters(c,page,18,5,Float.TYPE);
         front=getters(c,seats,0,7,Integer.TYPE);
         descending=method(c,names.descending,Boolean.TYPE);step=method(c,"getAutoStep",Integer.TYPE);
         unit=method(c,"getTempUnit",Integer.TYPE);celsius=method(c,"isUnitCelsius",Boolean.TYPE,Integer.TYPE);
         set=method(c,"setFrontClimateControl",Void.TYPE,Integer.TYPE,Integer.TYPE);
-        driver=method(c,"bJ",Void.TYPE,Integer.TYPE);passenger=method(c,"bK",Void.TYPE,Integer.TYPE);wheel=method(c,"bL",Void.TYPE,Integer.TYPE);
+        driver=method(c,setters[0],Void.TYPE,Integer.TYPE);passenger=method(c,setters[1],Void.TYPE,Integer.TYPE);wheel=method(c,setters[2],Void.TYPE,Integer.TYPE);
     }
     private static Method[] getters(Class<?> c,String[] names,int from,int count,Class<?> type)throws Exception{
         Method[] all=new Method[count];for(int i=0;i<count;i++)all[i]=method(c,names[from+i],type);return all;

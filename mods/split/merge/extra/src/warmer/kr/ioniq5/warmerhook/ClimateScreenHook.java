@@ -42,7 +42,7 @@ final class ClimateScreenHook implements Application.ActivityLifecycleCallbacks 
     }
     interface Log { void say(String line); }
     private static final String PKG="com.hkmc.telematics.service.apps.climate",AIR_COLOUR="com.hkmc.intent.action.CLIMATE_ARCLN_TYPE_COLOR";
-    static final String PAGE=PKG+".activities.NewClimateControl";
+    private static final String PAGES=PKG+".activities.";
     /** One reading for all that the car tells at once. */
     private static final long GATHER_MS=30;
     private final Application app;private final Choice choice;private final Log log;private final StockNames names;
@@ -79,7 +79,7 @@ final class ClimateScreenHook implements Application.ActivityLifecycleCallbacks 
         if(Looper.myLooper()==Looper.getMainLooper())off.run();else main.post(off);
     }
 
-    private static boolean page(Activity a){return a!=null&&PAGE.equals(a.getClass().getName());}
+    private boolean page(Activity a){if(a==null)return false;String n=a.getClass().getName();return n.startsWith(PAGES)&&names.isPage(n.substring(PAGES.length()));}
     @Override public void onActivityCreated(Activity a,Bundle saved){}
     /** After the stock onCreate has built its page and before its window comes up for the first time. */
     @Override public void onActivityStarted(Activity a){
@@ -109,7 +109,7 @@ final class ClimateScreenHook implements Application.ActivityLifecycleCallbacks 
         /** False, with everything as it was, when the stock page is the right one. */
         boolean on(){
             try{
-                Window window=activity.getWindow();View content=activity.findViewById(android.R.id.content);stock=activity.findViewById(names.mainBg);
+                Window window=activity.getWindow();View content=activity.findViewById(android.R.id.content);stock=activity.findViewById(names.pageBg);
                 if(!(content instanceof ViewGroup)||stock==null)throw new IllegalStateException("page");
                 owner=manager.invoke(null,activity.getApplicationContext());
                 view=new ClimatePageView(activity,new ClimatePort(owner,names),this,choice.strip(),choice.rounded());
