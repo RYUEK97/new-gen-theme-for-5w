@@ -20,8 +20,11 @@ public final class StockDipo {
     /** The md5 itself; with Danpung on the car, for a file nobody knows, that of the stock file of this firmware. */
     public static String of(String md5){
         for(String[] k:KNOWN)if(k[1].equals(md5))return md5;
-        if(md5==null || !new File(danpung).isDirectory())return md5;
         String product=product();
+        // Kia K7, 2026-12-31: the K7 (YGPE) has its own file with the same names, and LivePatch packages (carplay-aa, Korea TBT)
+        // change that file again: known by the car and its firmware, not by the hash.
+        boolean k7=product.startsWith("YGPE.") && product.endsWith(".260902");
+        if(!k7 && (md5==null || !new File(danpung).isDirectory()))return md5;
         for(String[] k:KNOWN)if(product.endsWith("."+k[0]))return k[1];
         return md5;
     }
